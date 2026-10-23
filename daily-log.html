@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="fitv" content="19">
+<meta name="fitv" content="20">
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -52,6 +52,10 @@ b,strong{color:var(--tx);font-weight:650}
 .tot.over .n{color:var(--warn)} .tot.over .bar i{background:var(--warn)}
 
 /* food buttons */
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--tx2);border-radius:999px;
+ padding:7px 12px;font-size:12.8px;font-weight:600;font-family:inherit;cursor:pointer}
+.cat[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#08170f}
 .grp{margin:14px 0 4px}
 .grph{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
@@ -154,7 +158,7 @@ footer{color:var(--tx3);font-size:11.5px;padding:22px 0 8px;line-height:1.6}
   <div id="entries"></div>
 </div>
 
-<div class="note" style="margin-top:14px"><b>The top two rows are yours.</b> &ldquo;My usual meals&rdquo; is what you actually eat. &ldquo;Same meals, fixed&rdquo; is the same food with the protein problem solved &mdash; same shopping, same effort, 20 g more protein. Tap whichever you had.</div>
+<div class="note" style="margin-top:14px"><b>Pick a category, tap what you had.</b> Tap twice for a second portion. Numbers are estimates: about &plusmn;15&ndash;20% for home food and &plusmn;30% for restaurants, which is fine for spotting patterns. Use &ldquo;Something else&rdquo; below for anything missing.</div>
 <div id="lib"></div>
 
 <div class="card">
@@ -311,46 +315,122 @@ General nutrition guidance, not medical or dietary treatment.
 <script>
 /* ---------- data ---------- */
 var LIB = [
- ["My usual meals", [
+ ["Breakfast", [
    ["Oats 50 g + milk + banana",375,15],
-   ["Latte",120,6],
+   ["Oats + 250 g skyr + banana",440,36],
+   ["2 eggs + 200 g skyr",270,35],
+   ["Skyr 250 g + berries",205,29],
+   ["Scrambled eggs (2)",190,13],
+   ["Bun with butter",200,7],
+   ["Bun with cheese",260,12],
+   ["Bun with butter & cheese",330,12],
+   ["Rugbr\u00f8d \u00d72, cheese & tomato",320,16],
+   ["Toast \u00d72 with peanut butter",300,11]
+ ]],
+ ["Lunch", [
    ["Chickpea salad + 1 egg",480,23],
    ["Lentil salad + 1 egg",480,27],
-   ["2 eggs + 200 g skyr",270,35],
-   ["Protein shake \u2014 my usual",240,42],
-   ["Whey, 1 scoop + water",120,24],
-   ["Whey, 1 scoop + 110 ml milk",170,28],
-   ["Whey, 1 scoop + 300 ml milk",225,34],
-   ["Chickpea, avocado & hummus salad",602,21]
- ]],
- ["Out & about (from your log)", [
+   ["Chickpea, avocado & hummus salad",602,21],
+   ["Chickpea salad + 2 eggs + 150 g hytteost",660,45],
+   ["Lentil salad + 2 eggs + 40 g feta",615,39],
    ["Canteen lunch \u2014 typical plate",600,16],
-   ["HelloFresh dinner \u2014 typical portion",850,32],
-   ["Bun with butter",200,7],
-   ["Ice cream, 2 scoops",190,5],
+   ["Canteen lunch + 200 g skyr after",730,38],
+   ["Fried noodles w/ egg (canteen)",520,20],
+   ["Panang curry + rice (canteen)",640,13],
+   ["Wrap: hummus, veg & feta",440,16],
+   ["Rugbr\u00f8d \u00d72 with egg & hummus",330,17],
+   ["Soup + 2 slices rugbr\u00f8d",360,13],
    ["Spinach pie, \u00bc",380,14]
  ]],
- ["Same meals, fixed", [
-   ["Oats + 250 g skyr + banana",440,36],
-   ["Canteen lunch + 200 g skyr after",730,38],
+ ["Dinner", [
+   ["HelloFresh dinner \u2014 typical portion",850,32],
    ["HelloFresh, \u00be portion + 250 g skyr",800,52],
-   ["Chickpea salad + 2 eggs + 150 g hytteost",660,45],
-   ["Lentil salad + 2 eggs + 40 g feta",615,39]
+   ["HelloFresh spaghetti puttanesca",1020,32],
+   ["Pasta, tomato sauce & cheese",625,20],
+   ["Red lentil dal + rice",575,23],
+   ["Omelette: 3 eggs, veg & cheese",400,27],
+   ["Halloumi, veg & couscous",560,26],
+   ["Tofu stir-fry + rice",545,29],
+   ["Pasta + tomato sauce + 2 eggs on the side",700,32]
  ]],
- ["Spoons, slices & pieces", [
-   ["Skyr, 1 heaped spoon (40 g)",26,4.5],
-   ["Hummus, 1 spoon (25 g)",60,1.8],
-   ["Avocado, whole",240,3],
-   ["Avocado, half",120,1.5],
+ ["Dinner out", [
+   ["Pizza, whole (restaurant)",950,38],
+   ["Pizza, half",475,19],
+   ["Pasta dish (restaurant)",850,26],
+   ["Burger + fries (veggie)",1050,28],
+   ["Burger, no fries (veggie)",650,25],
+   ["Fries, shared portion",350,5],
+   ["Falafel wrap / d\u00fcr\u00fcm",750,22],
+   ["Curry + rice + naan (veg)",1000,28],
+   ["Risotto (restaurant)",800,18],
+   ["Starter or bread basket",250,6],
+   ["Dessert (restaurant)",450,6]
+ ]],
+ ["Drinks out", [
+   ["Beer, 33 cl",140,1.5],
+   ["Beer, 50 cl / pint",230,2.5],
+   ["Glass of wine",125,0.1],
+   ["Aperol spritz",200,0.5],
+   ["Gin & tonic",150,0],
+   ["Cocktail (sweet)",230,0],
+   ["Cider, 33 cl",160,0.3],
+   ["Shot / whisky",65,0],
+   ["Soda or juice",140,0.5],
+   ["Alcohol-free beer, 33 cl",60,0.5]
+ ]],
+ ["Snacks", [
+   ["Banana",90,1.1],
+   ["Apple",80,0.4],
+   ["Berries 100 g",45,0.8],
+   ["Clementine / orange",50,1],
+   ["Almonds 10 g",60,2],
+   ["Handful of nuts (30 g)",180,6],
+   ["Chips, small bag (40 g)",210,2.5],
+   ["Chips, handful (20 g)",105,1.3],
+   ["Salt sticks, handful (30 g)",115,3],
+   ["Popcorn, bowl (30 g)",115,3],
+   ["Crackers \u00d74",80,2],
    ["Cheese slice (Emmental, 20 g)",76,5.6],
-   ["Scrambled eggs (2)",190,13],
-   ["Tomato, 1 medium",22,1.1],
-   ["Cucumber, quarter",12,0.6],
-   ["Olive oil, 1 spoon",90,0],
-   ["Yoghurt, 1 heaped spoon (40 g)",25,1.6],
+   ["Chocolate, 2 squares (10 g)",55,0.7],
+   ["Chocolate, 4 squares (20 g)",110,1.4],
+   ["Chocolate bar (45 g)",240,3],
+   ["Ice cream, 1 scoop",95,2.5],
+   ["Ice cream, 2 scoops",190,5],
+   ["Biscuit / pastry",210,3],
+   ["Candy, handful (30 g)",105,1],
+   ["Protein bar",210,20],
+   ["Skyr, small pot 150 g",95,17]
+ ]],
+ ["Protein shakes", [
+   ["Protein shake \u2014 my usual",240,42],
+   ["Whey, 1 scoop + water",120,24],
+   ["Whey, 1 scoop + 100 ml oat milk",165,25],
+   ["Whey, 1 scoop + 250 ml oat milk",235,26.5],
+   ["Whey, 1 scoop + 110 ml milk",170,28],
+   ["Whey, 1 scoop + 300 ml milk",225,34],
+   ["Whey + banana, blended",210,25],
+   ["Whey + 200 g skyr, thick",250,46]
+ ]],
+ ["Coffee & tea", [
+   ["Coffee with milk",20,1],
+   ["Latte",120,6],
+   ["Latte, large / caf\u00e9",180,9],
+   ["Latte, oat milk",100,2.5],
+   ["Cappuccino",90,5],
+   ["Hot chocolate",250,8],
    ["Mate / tea / water",0,0]
  ]],
- ["Protein anchors", [
+ ["Weekend & baking", [
+   ["Pancake, 1 homemade",135,4.5],
+   ["Pancakes \u00d73, homemade",405,14],
+   ["Pancakes \u00d73 + skyr & berries",545,31],
+   ["Syrup or jam, 1 spoon",50,0],
+   ["Nutella, 1 spoon",80,1],
+   ["Waffle, homemade",250,6],
+   ["Pastry / wienerbr\u00f8d (bakery)",380,6],
+   ["Cake, 1 slice",350,4]
+ ]],
+ ["Add protein", [
    ["Skyr, plain 250 g",160,28],
    ["Hytteost 200 g",200,24],
    ["Kvark, plain 200 g",150,22],
@@ -365,10 +445,11 @@ var LIB = [
    ["Halloumi 80 g",260,17],
    ["Feta 30 g",80,4],
    ["Grated cheese 30 g",120,7.5],
-   ["Skummetmælk 300 ml",105,10]
+   ["Skummetm\u00e6lk 300 ml",105,10],
+   ["Skyr, 1 heaped spoon (40 g)",26,4.5]
  ]],
- ["Bases", [
-   ["Rugbrød, 1 slice",80,3],
+ ["Bases & sides", [
+   ["Rugbr\u00f8d, 1 slice",80,3],
    ["Oats 50 g",190,6.5],
    ["Pasta, 60 g dry",210,7.5],
    ["Rice, 150 g cooked",195,3.5],
@@ -376,22 +457,23 @@ var LIB = [
    ["Couscous/bulgur, 60 g dry",210,7],
    ["Tortilla, large",200,6]
  ]],
- ["Flavour & extras", [
+ ["Extras & small bits", [
+   ["Hummus, 1 spoon (25 g)",60,1.8],
+   ["Avocado, whole",240,3],
+   ["Avocado, half",120,1.5],
+   ["Tomato, 1 medium",22,1.1],
+   ["Cucumber, quarter",12,0.6],
+   ["Yoghurt, 1 heaped spoon (40 g)",25,1.6],
+   ["Olive oil, 1 spoon",90,0],
    ["Olive oil 10 g",90,0],
    ["Tahini 15 g",90,2.6],
    ["Peanut butter 15 g",95,4],
    ["Pesto 20 g",110,1.5],
-   ["Almonds 10 g",60,2],
-   ["Banana",90,1.1],
-   ["Berries 100 g",45,0.8],
    ["Vegetables (any amount)",40,2]
  ]],
- ["The honest column", [
-   ["Coffee with milk",20,1],
-   ["Beer, 33 cl",140,1.5],
-   ["Glass of wine",125,0.1],
+ ["Toddler & leftovers", [
    ["Toddler leftovers (a guess)",180,6],
-   ["Biscuit / pastry",210,3]
+   ["Half a toddler dinner (a guess)",250,9]
  ]]
 ];
 var KTARGET=1900, PTARGET=140;
@@ -425,22 +507,37 @@ tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t);};});
 
 /* ---------- food library ---------- */
 (function(){
-  var h='';
-  LIB.forEach(function(g,gi){
-    h+='<div class="grp"><div class="grph">'+g[0]+'</div><div class="chips">';
-    g[1].forEach(function(it,ii){
-      h+='<button class="chip" data-g="'+gi+'" data-i="'+ii+'"><b>'+it[0]+'</b>'+
+  var cur=0, picked=false;
+  function bestCat(){
+    var h=new Date().getHours()+new Date().getMinutes()/60;
+    var want = h<10.5?'Breakfast' : h<14.5?'Lunch' : h<17?'Snacks' : h<21?'Dinner' : 'Snacks';
+    for(var i=0;i<LIB.length;i++) if(LIB[i][0]===want) return i;
+    return 0;
+  }
+  cur=bestCat();
+  function paint(){
+    var h='<div class="cats">';
+    LIB.forEach(function(g,gi){
+      h+='<button class="cat" data-c="'+gi+'" aria-pressed="'+(gi===cur)+'">'+g[0]+'</button>';
+    });
+    h+='</div><div class="grp"><div class="grph">'+LIB[cur][0]+'</div><div class="chips">';
+    LIB[cur][1].forEach(function(it,ii){
+      h+='<button class="chip" data-g="'+cur+'" data-i="'+ii+'"><b>'+it[0]+'</b>'+
          '<span>'+it[1]+' kcal · '+it[2]+' g P</span></button>';
     });
     h+='</div></div>';
-  });
-  document.getElementById('lib').innerHTML=h;
-  document.querySelectorAll('.chip').forEach(function(c){
-    c.onclick=function(){
-      var it=LIB[+c.dataset.g][1][+c.dataset.i];
-      add(it[0],it[1],it[2]);
-    };
-  });
+    document.getElementById('lib').innerHTML=h;
+    document.querySelectorAll('.cat').forEach(function(c){
+      c.onclick=function(){cur=+c.dataset.c;paint();};
+    });
+    document.querySelectorAll('.chip').forEach(function(c){
+      c.onclick=function(){
+        var it=LIB[+c.dataset.g][1][+c.dataset.i];
+        add(it[0],it[1],it[2]);
+      };
+    });
+  }
+  paint();
 })();
 
 function add(n,k,p){

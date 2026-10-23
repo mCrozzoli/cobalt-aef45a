@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['coach'] = '19';
+window.FITV = window.FITV || {}; FITV['coach'] = '20';
 /* Shared coaching logic + markdown export.
    Reads only localStorage on this device. Exposes window.FIT. */
 (function () {
@@ -98,7 +98,7 @@ window.FITV = window.FITV || {}; FITV['coach'] = '19';
             text: 'Same exercises, same reps, about 70% of the weight, for one week.' });
         } else if (w2 <= 1) {
           items.push({ level: 'info', title: 'Version 2, week ' + (w2 + 1) + ' — settle in',
-            text: 'Main lifts now run 6–10 reps. Start at the weights shown on each card and let double progression do the rest. A then B; Day C only if the week allows.' });
+            text: 'Main lifts run 6–10 reps. Week: Mon A · Tue row + abs · Wed B · Thu row + glutes · Fri C. Start at the weights on each card and let double progression do the rest. Protect A and B first.' });
         } else {
           items.push({ level: 'info', title: 'Version 2, week ' + (w2 + 1) + ' — build phase',
             text: 'Add weight whenever a lift hits the top of its rep range on every set. Deload in week 7.' });
@@ -298,12 +298,13 @@ window.FITV = window.FITV || {}; FITV['coach'] = '19';
       L.push('');
       sessions.slice().reverse().forEach(function (s) {
         if (s.day === 'Class') return;
-        L.push('### ' + s.date + ' — ' + (s.day === 'H' ? 'Hotel (dumbbells)' : 'Day ' + (s.day || '?') + (s.date >= V2 ? ' (v2)' : '')) + (s.bw ? ' — ' + s.bw + ' kg' : ''));
+        L.push('### ' + s.date + ' — ' + ({ H: 'Hotel (dumbbells)', R1: 'Tuesday row + abs', R2: 'Thursday row + glutes' }[s.day] || 'Day ' + (s.day || '?') + (s.date >= V2 ? ' (v2)' : '')) + (s.bw ? ' — ' + s.bw + ' kg' : ''));
         L.push('');
         Object.keys(s.ex).forEach(function (k) {
           var rows = s.ex[k].filter(function (r) { return r[0] || r[1]; });
           if (!rows.length) return;
           L.push('- **' + k + '** — ' + rows.map(function (r) {
+            if (k === 'Rowing machine') return 'damper ' + (r[0] || '?') + ', ' + (r[1] || '?') + ' min';
             return (r[0] || '?') + ' kg x ' + (r[1] || '?');
           }).join(' | '));
         });

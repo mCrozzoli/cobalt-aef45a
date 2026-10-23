@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['store-training'] = '19';
+window.FITV = window.FITV || {}; FITV['store-training'] = '20';
 /* Persistence for the training log. Runs only on the hosted site.
    Everything is stored in this browser on this device. Nothing is sent anywhere. */
 (function () {
@@ -63,7 +63,7 @@ window.FITV = window.FITV || {}; FITV['store-training'] = '19';
     }
     sessions.forEach(function (s) { if (fix(s)) changed = true; });
     if (changed) set('sessions', sessions);
-    ['A', 'B', 'C', 'D', 'H'].forEach(function (d) {
+    ['A', 'B', 'C', 'D', 'H', 'R1', 'R2'].forEach(function (d) {
       var dr = get('draft.' + d, null);
       if (fix(dr)) set('draft.' + d, dr);
     });
@@ -90,7 +90,8 @@ window.FITV = window.FITV || {}; FITV['store-training'] = '19';
 
   function secs() {
     return [].slice.call(document.querySelectorAll(
-      'section[data-s="A"],section[data-s="B"],section[data-s="C"],section[data-s="D"],section[data-s="H"]'));
+      'section[data-s="A"],section[data-s="B"],section[data-s="C"],section[data-s="D"],section[data-s="H"],' +
+      'section[data-s="R1"],section[data-s="R2"]'));
   }
 
   /* ---------- snapshot / restore ---------- */
@@ -375,7 +376,7 @@ window.FITV = window.FITV || {}; FITV['store-training'] = '19';
       var l = ['TRAINING HISTORY'];
       sessions.forEach(function (s) {
         l.push('');
-        l.push(s.date + '  ' + (s.day === 'H' ? 'Hotel' : 'Day ' + (s.day || '?')) + (s.bw ? '  (' + s.bw + ' kg)' : ''));
+        l.push(s.date + '  ' + ({ H: 'Hotel', R1: 'Tue row + abs', R2: 'Thu row + glutes' }[s.day] || 'Day ' + (s.day || '?')) + (s.bw ? '  (' + s.bw + ' kg)' : ''));
         Object.keys(s.ex).forEach(function (k) {
           var rows = s.ex[k].filter(function (r) { return r[0] || r[1]; });
           if (rows.length) {
