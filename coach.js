@@ -1,9 +1,10 @@
-window.FITV = window.FITV || {}; FITV['coach'] = '20';
+window.FITV = window.FITV || {}; FITV['coach'] = '21';
 /* Shared coaching logic + markdown export.
    Reads only localStorage on this device. Exposes window.FIT. */
 (function () {
   var K = 'fit.v1.';
   var START = '2026-08-10';          // week 0 of the programme (v1)
+  var BREAK = ['2026-12-13', '2026-12-31']; // no gym: bodyweight X / Y
   var V2 = '2026-10-12';             // version 2 (A / B / optional C) starts
 
   function get(k, d) {
@@ -83,7 +84,10 @@ window.FITV = window.FITV || {}; FITV['coach'] = '20';
 
     /* --- phase of the programme --- */
     if (sessions.length) {
-      if (t < V2) {
+      if (t >= BREAK[0] && t <= BREAK[1]) {
+        items.push({ level: 'act', title: 'No gym until 1 January',
+          text: 'Mon / Wed / Fri: No gym X and Y, alternating. Tue / Thu: 30–40 min walk or easy run plus your abs routine. This doubles as the deload. Back in the gym at about 90% of your last weights, then version 3.' });
+      } else if (t < V2) {
         items.push({ level: 'act', title: 'Deload week — then version 2 starts on ' + V2,
           text: 'Same exercises, same reps, about 70% of the weight (or the Hotel tab if you are travelling). From ' + V2 + ' the new Day A / Day B / optional Day C take over.' });
         items.push({ level: 'act', title: 'Eight-week injury review',
@@ -298,13 +302,14 @@ window.FITV = window.FITV || {}; FITV['coach'] = '20';
       L.push('');
       sessions.slice().reverse().forEach(function (s) {
         if (s.day === 'Class') return;
-        L.push('### ' + s.date + ' — ' + ({ H: 'Hotel (dumbbells)', R1: 'Tuesday row + abs', R2: 'Thursday row + glutes' }[s.day] || 'Day ' + (s.day || '?') + (s.date >= V2 ? ' (v2)' : '')) + (s.bw ? ' — ' + s.bw + ' kg' : ''));
+        L.push('### ' + s.date + ' — ' + ({ H: 'Hotel (dumbbells)', R1: 'Tuesday row + abs', R2: 'Thursday row + glutes', BX: 'No gym X (bodyweight)', BY: 'No gym Y (bodyweight)' }[s.day] || 'Day ' + (s.day || '?') + (s.date >= V2 ? ' (v2)' : '')) + (s.bw ? ' — ' + s.bw + ' kg' : ''));
         L.push('');
         Object.keys(s.ex).forEach(function (k) {
           var rows = s.ex[k].filter(function (r) { return r[0] || r[1]; });
           if (!rows.length) return;
           L.push('- **' + k + '** — ' + rows.map(function (r) {
             if (k === 'Rowing machine') return 'damper ' + (r[0] || '?') + ', ' + (r[1] || '?') + ' min';
+            if (!r[0] && (s.day === 'BX' || s.day === 'BY')) return 'bodyweight x ' + (r[1] || '?');
             return (r[0] || '?') + ' kg x ' + (r[1] || '?');
           }).join(' | '));
         });

@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['store-daily'] = '20';
+window.FITV = window.FITV || {}; FITV['store-daily'] = '21';
 /* Persistence for the daily log. Hosted site only.
    Stored in this browser on this device; nothing is transmitted. */
 (function () {
