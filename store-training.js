@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['store-training'] = '21';
+window.FITV = window.FITV || {}; FITV['store-training'] = '22';
 /* Persistence for the training log. Runs only on the hosted site.
    Everything is stored in this browser on this device. Nothing is sent anywhere. */
 (function () {
@@ -90,7 +90,7 @@ window.FITV = window.FITV || {}; FITV['store-training'] = '21';
 
   function secs() {
     return [].slice.call(document.querySelectorAll(
-      'section[data-s="A"],section[data-s="B"],section[data-s="C"],section[data-s="D"],section[data-s="H"],' +
+      'section[data-s="A"],section[data-s="B"],section[data-s="C"],section[data-s="D"],' +
       'section[data-s="R1"],section[data-s="R2"],section[data-s="BX"],section[data-s="BY"]'));
   }
 

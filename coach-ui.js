@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['coach-ui'] = '21';
+window.FITV = window.FITV || {}; FITV['coach-ui'] = '22';
 /* Renders the coach panel. Used by index.html and the training log. */
 (function () {
   var STYLE =

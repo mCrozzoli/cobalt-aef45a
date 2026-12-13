@@ -1,4 +1,4 @@
-window.FITV = window.FITV || {}; FITV['coach'] = '21';
+window.FITV = window.FITV || {}; FITV['coach'] = '22';
 /* Shared coaching logic + markdown export.
    Reads only localStorage on this device. Exposes window.FIT. */
 (function () {
@@ -89,7 +89,7 @@ window.FITV = window.FITV || {}; FITV['coach'] = '21';
           text: 'Mon / Wed / Fri: No gym X and Y, alternating. Tue / Thu: 30–40 min walk or easy run plus your abs routine. This doubles as the deload. Back in the gym at about 90% of your last weights, then version 3.' });
       } else if (t < V2) {
         items.push({ level: 'act', title: 'Deload week — then version 2 starts on ' + V2,
-          text: 'Same exercises, same reps, about 70% of the weight (or the Hotel tab if you are travelling). From ' + V2 + ' the new Day A / Day B / optional Day C take over.' });
+          text: 'Same exercises, same reps, about 70% of the weight. From ' + V2 + ' the new Day A / Day B / optional Day C take over.' });
         items.push({ level: 'act', title: 'Eight-week injury review',
           text: 'You logged the hamstring as "same" after eight weeks of loading. That was the agreed trigger: book a physiotherapist, and mention the right inner elbow too. Keep training meanwhile.' });
       } else {
